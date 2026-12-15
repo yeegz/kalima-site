@@ -2,7 +2,7 @@
 
 The website for [Kalima](https://github.com/yeegz/kalima), a local speech-to-text app for macOS, Windows and Linux.
 
-Live at **https://yeegz.github.io/kalima-site/**.
+Live at **https://yousofselim.com/kalima-site/**.
 
 Vite + vanilla TypeScript. No framework, no tracking.
 
