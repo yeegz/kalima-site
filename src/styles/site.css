@@ -11,6 +11,8 @@
   --ink3: #6b6b73;
   --line: rgba(20, 22, 30, 0.09);
   --accent: #0a7cf2;
+  /* Accent for small text: dark enough for 4.5:1 on the ground. */
+  --accent-ink: #0063d1;
   --accent-hi: #3d9bff;
   --accentRing: rgba(0, 122, 255, 0.4);
   --glass: rgba(255, 255, 255, 0.72);
@@ -56,6 +58,8 @@
     --ink3: #8c8c96;
     --line: rgba(255, 255, 255, 0.08);
     --accent: #0a84ff;
+  --accent-ink: #0a84ff;
+    --accent-ink: #0a84ff;
     --accentRing: rgba(10, 132, 255, 0.55);
     --glass: rgba(26, 27, 33, 0.72);
     --btnBg: #f3f3f5;
@@ -246,18 +250,6 @@ section {
   font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
   color: var(--ink2);
   text-wrap: pretty;
-}
-.caption {
-  max-width: 36rem;
-  margin: 2.5rem auto 0;
-  color: var(--ink2);
-  font-size: 1.05rem;
-  text-wrap: pretty;
-}
-.caption.small {
-  margin-top: 1.25rem;
-  font-size: 0.95rem;
-  color: var(--ink3);
 }
 
 /* ---------- Controls: one button, one link ---------- */
@@ -730,68 +722,6 @@ main,
 .bar-anchor .kbar {
   position: absolute;
 }
-/* Pick a take: three chips, each with a line that fills while it plays. */
-.takes {
-  display: flex;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-top: 1.5rem;
-}
-.takes[hidden] {
-  display: none;
-}
-.takes button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink2);
-  font-size: 0.92rem;
-  font-weight: 480;
-  cursor: pointer;
-  overflow: hidden;
-  transition: background var(--t-fast) ease-out, color var(--t-fast) ease-out, transform var(--t-med) var(--spring-snappy);
-  -webkit-tap-highlight-color: transparent;
-}
-.takes button svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--ink3);
-  --glyph-cut: var(--ground);
-  transition: color var(--t-fast) ease-out;
-}
-.takes button:hover {
-  background: var(--select);
-  color: var(--ink);
-}
-.takes button:active {
-  transform: scale(0.96);
-}
-.takes button[aria-pressed="true"] {
-  background: var(--select);
-  color: var(--ink);
-}
-.takes button[aria-pressed="true"] svg {
-  color: var(--accent);
-  --glyph-cut: var(--ground);
-}
-.take-progress {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 6px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  opacity: 0.7;
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left center;
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -957,7 +887,7 @@ main,
   white-space: nowrap;
 }
 .take-text .fixed {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 /* The strike, drawn across a word before it lifts away. */
 .take-text > span[data-k="drop"]::after {
@@ -1070,9 +1000,6 @@ main,
   height: 7px;
   border-radius: 50%;
   background: var(--ink3);
-}
-.no-js .typing {
-  display: none;
 }
 .brackets {
   position: absolute;
@@ -1604,7 +1531,7 @@ main,
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.9rem;
   font-weight: 540;
   cursor: pointer;
@@ -1692,7 +1619,7 @@ main,
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.68rem;
   font-weight: 560;
 }
