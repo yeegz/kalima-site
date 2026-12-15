@@ -309,7 +309,14 @@ export const download = async () => {
     main.querySelector("[data-dl-label]")!.textContent = `Download for ${PLATFORM[os]}`;
     main.querySelector("[data-dl-icon]")?.setAttribute("href", `#os-${os}`);
     const size = src.sizes.get(first);
-    meta.textContent = [`Version ${src.version}`, BUILDS[os][arch].title, size ? mb(size) : ""].filter(Boolean).join(" · ");
+    const news = document.createElement("a");
+    news.href = src.notes || LATEST;
+    news.textContent = "What’s new";
+    news.dataset.notes = "";
+    meta.replaceChildren(
+      [`Version ${src.version}`, BUILDS[os][arch].title, size ? mb(size) : ""].filter(Boolean).join(" · ") + " · ",
+      news,
+    );
     if (alt) {
       alt.replaceChildren();
       if (others.length) {

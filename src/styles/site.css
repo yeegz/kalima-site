@@ -1668,6 +1668,19 @@ main,
   min-height: 36px;
   padding: 0 0.15rem;
 }
+.setup {
+  margin: 1.5rem 0 0;
+  color: var(--ink2);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.dl-meta a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.setup + .reqs {
+  margin-top: 0.35rem;
+}
 .reqs {
   margin: 1.5rem auto 0;
   color: var(--ink3);
