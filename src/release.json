@@ -1,0 +1,66 @@
+{
+  "version": "0.1.8",
+  "notes": "https://github.com/yeegz/kalima/releases/tag/v0.1.8",
+  "files": {
+    "macArm": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_aarch64.dmg",
+      "size": 15316165,
+      "name": "Kalima_0.1.8_aarch64.dmg"
+    },
+    "macIntel": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_x64.dmg",
+      "size": 15556688,
+      "name": "Kalima_0.1.8_x64.dmg"
+    },
+    "winX64": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_x64-setup.exe",
+      "size": 17392992,
+      "name": "Kalima_0.1.8_x64-setup.exe"
+    },
+    "winArm": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_arm64-setup.exe",
+      "size": 11311957,
+      "name": "Kalima_0.1.8_arm64-setup.exe"
+    },
+    "winX64Msi": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_x64_en-US.msi",
+      "size": 33169408,
+      "name": "Kalima_0.1.8_x64_en-US.msi"
+    },
+    "winArmMsi": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_arm64_en-US.msi",
+      "size": 16084992,
+      "name": "Kalima_0.1.8_arm64_en-US.msi"
+    },
+    "linuxX64": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_amd64.AppImage",
+      "size": 113424888,
+      "name": "Kalima_0.1.8_amd64.AppImage"
+    },
+    "linuxArm": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_aarch64.AppImage",
+      "size": 110340616,
+      "name": "Kalima_0.1.8_aarch64.AppImage"
+    },
+    "debX64": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_amd64.deb",
+      "size": 35196544,
+      "name": "Kalima_0.1.8_amd64.deb"
+    },
+    "rpmX64": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima-0.1.8-1.x86_64.rpm",
+      "size": 92808833,
+      "name": "Kalima-0.1.8-1.x86_64.rpm"
+    },
+    "debArm": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima_0.1.8_arm64.deb",
+      "size": 30314924,
+      "name": "Kalima_0.1.8_arm64.deb"
+    },
+    "rpmArm": {
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.8/Kalima-0.1.8-1.aarch64.rpm",
+      "size": 78185177,
+      "name": "Kalima-0.1.8-1.aarch64.rpm"
+    }
+  }
+}

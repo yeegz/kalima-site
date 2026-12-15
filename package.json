@@ -1,0 +1,21 @@
+{
+  "name": "kalima-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "release": "node scripts/release.mjs",
+    "prebuild": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.41.0",
+    "typescript": "^5.6.3",
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1"
+  }
+}
