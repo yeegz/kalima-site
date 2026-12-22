@@ -6,7 +6,7 @@
     <title>Kalima: say it, it’s written</title>
     <meta
       name="description"
-      content="Talk in any app, or record a meeting, lecture or voice note. Clean text and structured notes stay on your computer. Free, open source, Arabic and English."
+      content="Talk in any app and it’s typed, clean. Record a meeting, lecture or voice note and it comes back as notes. Free, open source, and all on your computer."
     />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f6f5" media="(prefers-color-scheme: light)" />
@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Kalima" />
     <meta property="og:url" content="https://yousofselim.com/kalima-site/" />
     <meta property="og:title" content="Kalima: say it, it’s written" />
-    <meta property="og:description" content="Talk in any app, or record meetings, lectures and voice notes. Free, open source, and all on your computer. Arabic and English, even in one sentence." />
+    <meta property="og:description" content="Talk in any app and it’s typed, clean. Record a meeting, lecture or voice note and it comes back as notes. Free, open source, and all on your computer." />
     <meta property="og:image" content="https://yousofselim.com/kalima-site/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -42,10 +42,11 @@
         </a>
         <div class="nav-links" data-nav-links>
           <span class="nav-glow" data-nav-glow aria-hidden="true"></span>
-          <a href="#tidy">Tidy up</a>
-          <a href="#languages">Languages</a>
+          <a href="#tidy">Clean-up</a>
+          <a href="#recordings">Recordings</a>
           <a href="#styles">Styles</a>
-          <a href="#notes">Notes</a>
+          <a href="#languages">Languages</a>
+          <a href="#look">Colours</a>
           <a href="#private">Private</a>
         </div>
         <a class="btn btn-small" href="#download">Download</a>
@@ -59,7 +60,7 @@
           <span class="line">Say it<i class="nuqta" aria-hidden="true"></i></span>
           <span class="line">It’s written<i class="nuqta" aria-hidden="true"></i></span>
         </h1>
-        <p class="lede">Talk in any app, or record a meeting, lecture or voice note. Clean text and structured notes stay on your computer.</p>
+        <p class="lede">Talk in any app and it’s typed, clean. Record a meeting, a lecture or a thought and it comes back as notes. All of it on your computer.</p>
         <div class="cta-row">
           <a class="btn" href="https://github.com/yeegz/kalima/releases/latest" data-dl="primary">
             <svg class="os-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#os-mac" data-dl-icon /></svg>
@@ -84,7 +85,15 @@
             <div class="said" data-said aria-hidden="true"></div>
             <div class="bar-anchor" data-bar-anchor></div>
           </div>
-          <p class="sr-only" aria-live="polite" data-take-live></p>
+          <div class="apps" role="group" aria-label="See it in another app" data-apps>
+            <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail" /></svg><span>Email</span></button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble" /></svg><span>Messages</span></button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prompt" /></svg><span>Code</span></button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-team" /></svg><span>Team chat</span></button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list" /></svg><span>Notes</span></button>
+            <button type="button" aria-pressed="false" lang="fr"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble" /></svg><span>Français</span></button>
+          </div>
+          <p class="sr-only" data-take-live></p>
         </div>
       </section>
 
@@ -102,26 +111,74 @@
         </div>
       </section>
 
-      <!-- 3. Two languages in one take. -->
-      <section class="langs" id="languages" aria-labelledby="langs-title">
-        <div class="langs-grid">
-          <div class="chat" data-chat>
-            <div class="bubble theirs" lang="en" data-theirs>Are we still on for tomorrow?</div>
-            <div class="bubble mine" data-mixed>
-              <span class="run" lang="ar" dir="rtl" data-run="ar"><span>بكرة</span> <span>الساعة</span> <span>عشرة،</span></span>
-              <span class="run" lang="en" dir="ltr" data-run="en"><span>and</span> <span>bring</span> <span>the</span> <span>deck.</span></span>
+      <!-- 3. Recordings: an hour of talk, sorted by the mark's own diamond. -->
+      <section class="rec" id="recordings" aria-labelledby="rec-title">
+        <div class="sort-track" data-sort>
+          <div class="sort-hold">
+            <div class="sort-top">
+              <h2 id="rec-title" class="display-2">An hour of talk, sorted<i class="nuqta" aria-hidden="true"></i></h2>
+              <ol class="sort-steps">
+                <li><button type="button" data-step><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-voices" /></svg><b>It listens</b><span>To you and up to three others.</span></button></li>
+                <li><button type="button" data-step><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-check" /></svg><b>It sorts</b><span>Decisions, tasks, dates, questions.</span></button></li>
+                <li><button type="button" data-step><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-search" /></svg><b>You ask</b><span>Every answer shows its source.</span></button></li>
+              </ol>
             </div>
-            <div class="brackets" data-brackets aria-hidden="true"></div>
-          </div>
-          <div class="langs-copy">
-            <h2 id="langs-title" class="display-2">Arabic and English,<br />in one breath<i class="nuqta" aria-hidden="true"></i></h2>
-            <p class="side-note">Switch mid-sentence. Each part is written in the language you spoke it in.</p>
+            <div class="sort-stage" data-sort-stage>
+              <div class="heard">
+                <div class="ribbon" data-ribbon aria-hidden="true"></div>
+                <div class="line v1" data-line><b>Priya</b><p><span data-key>Let’s launch on 24 March.</span></p></div>
+                <div class="line v2" data-line><b>Sam</b><p><span data-key>I’ll have the press kit ready by the 14th.</span></p></div>
+                <div class="line v1" data-line><b>Priya</b><p><span data-key>And the build freezes on the 17th.</span></p></div>
+                <div class="line v2" data-line><b>Sam</b><p><span data-key>Do we need new privacy labels?</span></p></div>
+              </div>
+              <div class="page-sheet">
+                <p class="sheet-title"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-people" /></svg>Launch planning</p>
+                <h3>Decisions</h3>
+                <div class="row" data-row><i class="ghost" data-ghost></i><span class="mk point" data-mark></span><span data-text>Launch on 24 March</span></div>
+                <h3>To do</h3>
+                <div class="row" data-row><i class="ghost" data-ghost></i><span class="mk box" data-mark></span><span data-text>Press kit ready by 14 March <em>Sam</em></span></div>
+                <h3>Dates</h3>
+                <div class="row" data-row><i class="ghost" data-ghost></i><span class="mk" data-mark><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-calendar" /></svg></span><span data-text>“The build freezes on the 17th.”</span></div>
+                <h3>Open questions</h3>
+                <div class="row" data-row><i class="ghost" data-ghost></i><span class="mk" data-mark><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-said" /></svg></span><span data-text>Are new privacy labels needed?</span></div>
+                <div class="ask" data-ask><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-search" /></svg><span class="ask-ph">Ask about this meeting</span><span data-q>When is the press kit due?</span></div>
+                <div class="ans" data-a><div><p>By 14 March. Sam is doing it. <span class="cite">3:40</span></p></div></div>
+              </div>
+              <div class="carry" data-carry aria-hidden="true"></div>
+            </div>
           </div>
         </div>
-        <div class="tongues" data-tongues>
-          <p class="tongues-cap">Kalima is Arabic for <em>word</em>. Here it is in each language the app speaks.</p>
-          <p class="tongues-word" aria-hidden="true" data-tongue-word><span lang="ar" dir="rtl">كلمة</span></p>
-          <ul class="tongues-index" aria-label="Kalima’s 29 languages" data-tongues-list><li><button type="button" lang="ar" data-word="كلمة" aria-pressed="true">العربية</button></li><li><button type="button" lang="en" data-word="word" aria-pressed="false">English</button></li><li><button type="button" lang="fr" data-word="mot" aria-pressed="false">Français</button></li><li><button type="button" lang="es" data-word="palabra" aria-pressed="false">Español</button></li><li><button type="button" lang="de" data-word="Wort" aria-pressed="false">Deutsch</button></li><li><button type="button" lang="tr" data-word="kelime" aria-pressed="false">Türkçe</button></li><li><button type="button" lang="hi" data-word="शब्द" aria-pressed="false">हिन्दी</button></li><li><button type="button" lang="ja" data-word="言葉" aria-pressed="false">日本語</button></li><li><button type="button" lang="zh-CN" data-word="词" aria-pressed="false">简体中文</button></li><li><button type="button" lang="zh-TW" data-word="詞" aria-pressed="false">繁體中文</button></li><li><button type="button" lang="ko" data-word="단어" aria-pressed="false">한국어</button></li><li><button type="button" lang="he" data-word="מילה" aria-pressed="false">עברית</button></li><li><button type="button" lang="ru" data-word="слово" aria-pressed="false">Русский</button></li><li><button type="button" lang="uk" data-word="слово" aria-pressed="false">Українська</button></li><li><button type="button" lang="pt" data-word="palavra" aria-pressed="false">Português</button></li><li><button type="button" lang="it" data-word="parola" aria-pressed="false">Italiano</button></li><li><button type="button" lang="nl" data-word="woord" aria-pressed="false">Nederlands</button></li><li><button type="button" lang="pl" data-word="słowo" aria-pressed="false">Polski</button></li><li><button type="button" lang="sv" data-word="ord" aria-pressed="false">Svenska</button></li><li><button type="button" lang="da" data-word="ord" aria-pressed="false">Dansk</button></li><li><button type="button" lang="cs" data-word="slovo" aria-pressed="false">Čeština</button></li><li><button type="button" lang="hu" data-word="szó" aria-pressed="false">Magyar</button></li><li><button type="button" lang="bg" data-word="дума" aria-pressed="false">Български</button></li><li><button type="button" lang="ca" data-word="paraula" aria-pressed="false">Català</button></li><li><button type="button" lang="hy" data-word="բառ" aria-pressed="false">Հայերեն</button></li><li><button type="button" lang="ne" data-word="शब्द" aria-pressed="false">नेपाली</button></li><li><button type="button" lang="th" data-word="คำ" aria-pressed="false">ไทย</button></li><li><button type="button" lang="vi" data-word="từ" aria-pressed="false">Tiếng Việt</button></li><li><button type="button" lang="id" data-word="kata" aria-pressed="false">Bahasa Indonesia</button></li></ul>
+
+        <div class="kinds" data-rec>
+          <h3 class="kinds-title">A page for each kind</h3>
+          <div class="tabs three" role="tablist" aria-label="Kinds of recording" data-rec-tabs>
+            <button type="button" role="tab" aria-selected="true" aria-controls="rec-meeting" data-value="meeting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-people" /></svg><span>Meetings</span></button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="rec-lecture" data-value="lecture"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-cap" /></svg><span>Lectures</span></button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="rec-note" data-value="note"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-voice" /></svg><span>Voice notes</span></button>
+          </div>
+          <div class="kind-stack">
+          <figure class="kind" id="rec-meeting" role="tabpanel" data-rec-panel="meeting">
+            <figcaption>Who said what, what was decided, and what’s left to do.</figcaption>
+            <picture>
+              <source srcset="/img/meeting-dark.webp" media="(prefers-color-scheme: dark)" data-dark-src="/img/meeting-dark.webp" data-light-src="/img/meeting-light.webp" />
+              <img src="/img/meeting-light.webp" width="2200" height="1440" loading="lazy" decoding="async" alt="A meeting in Kalima: who spoke, a summary, decisions and tasks with the moment each was said." data-shot-img />
+            </picture>
+          </figure>
+          <figure class="kind" id="rec-lecture" role="tabpanel" data-rec-panel="lecture" hidden>
+            <figcaption>Main ideas and terms, then questions to test yourself with.</figcaption>
+            <picture>
+              <source srcset="/img/lecture-dark.webp" media="(prefers-color-scheme: dark)" data-dark-src="/img/lecture-dark.webp" data-light-src="/img/lecture-light.webp" />
+              <img src="/img/lecture-light.webp" width="2200" height="1440" loading="lazy" decoding="async" alt="A lecture in Kalima: main ideas, terms, dates and questions to revise from." data-shot-img />
+            </picture>
+          </figure>
+          <figure class="kind" id="rec-note" role="tabpanel" data-rec-panel="note" hidden>
+            <figcaption>A thought out loud, put in order.</figcaption>
+            <picture>
+              <source srcset="/img/note-dark.webp" media="(prefers-color-scheme: dark)" data-dark-src="/img/note-dark.webp" data-light-src="/img/note-light.webp" />
+              <img src="/img/note-light.webp" width="2200" height="1440" loading="lazy" decoding="async" alt="A voice note in Kalima: a summary, key points and tasks." data-shot-img />
+            </picture>
+          </figure>
+          </div>
         </div>
       </section>
 
@@ -130,24 +187,24 @@
         <h2 id="styles-title" class="display-2">Written for the app<br />you’re in<i class="nuqta" aria-hidden="true"></i></h2>
         <div class="styles-body" data-styles-body>
           <div class="tabs" role="tablist" aria-label="Kinds of app" data-tabs>
-            <span class="tab-thumb" data-thumb aria-hidden="true"></span>
             <button role="tab" id="tab-personal" aria-controls="style-panel" aria-selected="true" data-cat="personal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble" /></svg><span>Personal</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble" /></svg><span>Messages</span>
             </button>
             <button role="tab" id="tab-work" aria-controls="style-panel" aria-selected="false" tabindex="-1" data-cat="work">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-team" /></svg><span>Work</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-team" /></svg><span>Work chat</span>
             </button>
             <button role="tab" id="tab-email" aria-controls="style-panel" aria-selected="false" tabindex="-1" data-cat="email">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail" /></svg><span>Email</span>
             </button>
             <button role="tab" id="tab-ai" aria-controls="style-panel" aria-selected="false" tabindex="-1" data-cat="ai">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prompt" /></svg><span>AI and code</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prompt" /></svg><span>AI apps</span>
             </button>
             <button role="tab" id="tab-other" aria-controls="style-panel" aria-selected="false" tabindex="-1" data-cat="other">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list" /></svg><span>Everything else</span>
             </button>
           </div>
           <div class="style-stage" id="style-panel" role="tabpanel" aria-labelledby="tab-personal" data-style-stage>
+            <p class="style-said"><b>You say</b><span data-style-said>um hey are you free for lunch tomorrow let’s do 11 no wait 12 if that works for you</span></p>
             <div class="style-card" data-style-card>
               <div class="style-chrome" data-style-chrome aria-hidden="true"></div>
               <div class="style-text" data-style-text aria-live="polite">Hey, are you free for lunch tomorrow? Let’s do 12 if that works for you.</div>
@@ -157,29 +214,91 @@
         </div>
       </section>
 
-      <!-- 5. Meetings, lectures and voice notes. -->
-      <section class="notes-sec" id="notes" aria-labelledby="notes-title">
-        <div class="notes-grid">
-          <figure class="shot notes-shot">
-            <picture>
-              <source srcset="/img/notes-dark.png" media="(prefers-color-scheme: dark)" data-dark-src="/img/notes-dark.png" data-light-src="/img/notes-light.png" />
-              <img src="/img/notes-light.png" width="1960" height="1360" loading="lazy" decoding="async"
-                alt="A lecture in Kalima: properties, summary, foldable main ideas with timestamp jumps, revision cards, and an ask bar." data-shot-img />
-            </picture>
-          </figure>
-          <div class="notes-copy">
-            <h2 id="notes-title" class="display-2">Meetings and lectures,<br />turned into notes<i class="nuqta" aria-hidden="true"></i></h2>
-            <p class="side-note">Start from the sidebar, the menu bar or a shortcut, or drop in a recording you already have. Get one clean page with foldable sections, tasks, study cards, folders and Q&amp;A with numbered sources.</p>
-            <ul class="notes-list">
-              <li><b>Separate places</b> for Meetings, Lectures and Voice notes, as cards or a list.</li>
-              <li><b>Keep the sound</b> (optional) to listen back from any line of the transcript.</li>
-              <li><b>Me: your details by voice</b> — say “here’s my LinkedIn” and it writes the link, strictly on your computer.</li>
-            </ul>
+      <!-- 5. Two languages in one take, whichever two. -->
+      <section class="langs" id="languages" aria-labelledby="langs-title">
+        <div class="langs-grid" data-langs-demo>
+          <div class="chat" data-chat>
+            <div class="bubble theirs" lang="en" data-theirs>Are we still on for tomorrow?</div>
+            <div class="bubble mine" dir="ltr" data-mixed>
+              <span class="run" lang="es" data-run>Sí, mañana a las diez,</span>
+              <span class="run" lang="en" dir="ltr" data-run>and bring the deck.</span>
+            </div>
+            <div class="brackets" data-brackets aria-hidden="true"></div>
+          </div>
+          <div class="langs-copy">
+            <h2 id="langs-title" class="display-2">Two languages,<br />one breath<i class="nuqta" aria-hidden="true"></i></h2>
+            <p class="side-note">Switch mid-sentence. Each part is written in the language you spoke it in, not translated.</p>
+            <div class="pairs" role="radiogroup" aria-label="Mixed with English" data-pairs>
+              <button type="button" role="radio" aria-checked="true" lang="es" data-value="es">Español</button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" lang="ar" data-value="ar">العربية</button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" lang="hi" data-value="hi">हिन्दी</button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" lang="fr" data-value="fr">Français</button>
+            </div>
+          </div>
+        </div>
+        <div class="tongues" data-tongues>
+          <p class="tongues-cap">Kalima is Arabic for <em>word</em>. Here it is in each language the app speaks.</p>
+          <p class="tongues-word" aria-hidden="true" data-tongue-word><span lang="ar" dir="rtl">كلمة</span></p>
+          <ul class="tongues-index" aria-label="Kalima’s 29 languages" data-tongues-list><li><button type="button" lang="ar" data-word="كلمة" aria-pressed="true">العربية</button></li><li><button type="button" lang="en" data-word="word" aria-pressed="false">English</button></li><li><button type="button" lang="fr" data-word="mot" aria-pressed="false">Français</button></li><li><button type="button" lang="es" data-word="palabra" aria-pressed="false">Español</button></li><li><button type="button" lang="de" data-word="Wort" aria-pressed="false">Deutsch</button></li><li><button type="button" lang="tr" data-word="kelime" aria-pressed="false">Türkçe</button></li><li><button type="button" lang="hi" data-word="शब्द" aria-pressed="false">हिन्दी</button></li><li><button type="button" lang="ja" data-word="言葉" aria-pressed="false">日本語</button></li><li><button type="button" lang="zh-CN" data-word="词" aria-pressed="false">简体中文</button></li><li><button type="button" lang="zh-TW" data-word="詞" aria-pressed="false">繁體中文</button></li><li><button type="button" lang="ko" data-word="단어" aria-pressed="false">한국어</button></li><li><button type="button" lang="he" data-word="מילה" aria-pressed="false">עברית</button></li><li><button type="button" lang="ru" data-word="слово" aria-pressed="false">Русский</button></li><li><button type="button" lang="uk" data-word="слово" aria-pressed="false">Українська</button></li><li><button type="button" lang="pt" data-word="palavra" aria-pressed="false">Português</button></li><li><button type="button" lang="it" data-word="parola" aria-pressed="false">Italiano</button></li><li><button type="button" lang="nl" data-word="woord" aria-pressed="false">Nederlands</button></li><li><button type="button" lang="pl" data-word="słowo" aria-pressed="false">Polski</button></li><li><button type="button" lang="sv" data-word="ord" aria-pressed="false">Svenska</button></li><li><button type="button" lang="da" data-word="ord" aria-pressed="false">Dansk</button></li><li><button type="button" lang="cs" data-word="slovo" aria-pressed="false">Čeština</button></li><li><button type="button" lang="hu" data-word="szó" aria-pressed="false">Magyar</button></li><li><button type="button" lang="bg" data-word="дума" aria-pressed="false">Български</button></li><li><button type="button" lang="ca" data-word="paraula" aria-pressed="false">Català</button></li><li><button type="button" lang="hy" data-word="բառ" aria-pressed="false">Հայերեն</button></li><li><button type="button" lang="ne" data-word="शब्द" aria-pressed="false">नेपाली</button></li><li><button type="button" lang="th" data-word="คำ" aria-pressed="false">ไทย</button></li><li><button type="button" lang="vi" data-word="từ" aria-pressed="false">Tiếng Việt</button></li><li><button type="button" lang="id" data-word="kata" aria-pressed="false">Bahasa Indonesia</button></li></ul>
+        </div>
+      </section>
+
+      <!-- 6. The smaller features, each drawn doing its job. -->
+      <section class="more" id="more" aria-labelledby="more-title">
+        <h2 id="more-title" class="display-2">Small things,<br />all day long<i class="nuqta" aria-hidden="true"></i></h2>
+        <ul class="more-list">
+          <li data-more="key">
+            <div class="draw key" data-draw aria-hidden="true"><span data-p="bar" class="key-bar"></span><span data-p="key" class="cap"><b>right</b>⌘</span></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-keys" /></svg>One key</h3>
+            <p>Hold it, talk, let go. Your words land where the cursor is.</p>
+          </li>
+          <li data-more="words">
+            <div class="draw words" data-draw aria-hidden="true"><p>Lunch with <span class="swap"><span data-p="wrong">rah off</span><span data-p="right">Rahaf</span></span></p><div class="entries"><span>Krebs</span><span data-p="entry">Rahaf</span><span>Tauri</span></div></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-book" /></svg>Your Dictionary</h3>
+            <p>Names and terms come out spelled your way.</p>
+          </li>
+          <li data-more="me">
+            <div class="draw me" data-draw aria-hidden="true"><p data-p="said">“Here’s my LinkedIn”</p><span data-p="link" class="linkpill">linkedin.com/in/yourname</span></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-person" /></svg>Your details, by voice</h3>
+            <p>Email, phone, links, address. Each has its own switch.</p>
+          </li>
+          <li data-more="edit">
+            <div class="draw edit" data-draw aria-hidden="true"><p class="ed"><span data-p="long">I just wanted to quickly check whether you might be free on Friday.</span><span data-p="short">Are you free on Friday?</span></p><span data-p="order" class="order">“Make it shorter”</span></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-edit" /></svg>Change it by talking</h3>
+            <p>Select some text and say what to do with it.</p>
+          </li>
+          <li data-more="listen">
+            <div class="draw listen" data-draw aria-hidden="true"><span data-p="play" class="playbtn"><svg viewBox="0 0 16 16"><path d="M5.6 3.6 L12.4 8 L5.6 12.4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg></span><span data-p="wave" class="wave"></span><span data-p="time" class="time">3:40</span></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-play" /></svg>Hear it again</h3>
+            <p>Keep the sound and play any line back.</p>
+          </li>
+          <li data-more="file">
+            <div class="draw file" data-draw aria-hidden="true"><span data-p="file" class="filepill"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-file" /></svg>interview.m4a</span><div class="filled"><i data-p="l1"></i><i data-p="l2"></i><i data-p="l3"></i><i data-p="l4"></i></div></div>
+            <h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#g-file" /></svg>Bring a recording</h3>
+            <p>An audio or video file you already have works too.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. The app's own choices; the colour goes on this page too. -->
+      <section class="look" id="look" aria-labelledby="look-title">
+        <h2 id="look-title" class="display-2">Make it yours<i class="nuqta" aria-hidden="true"></i></h2>
+        <p class="side-note">Pick a colour and this page wears it too.</p>
+        <div class="look-body" data-look>
+          <div class="look-stage" data-above="both">
+            <div class="look-chips" aria-hidden="true"><span class="chip app-chip"><svg viewBox="0 0 24 24"><use href="#i-bubble" /></svg>Messages</span><span class="chip style-chip">Casual</span></div>
+            <div class="look-bar" data-look-bar></div>
+          </div>
+          <div class="look-opts">
+            <div class="opt"><span>App colour</span><div class="sws" role="radiogroup" aria-label="App colour" data-pick="accent"><button type="button" role="radio" class="sw" aria-checked="true" aria-label="Orange" title="Orange" data-value="#ff6a1a"><i style="--sw: #ff6a1a"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Gold" title="Gold" data-value="#f7b500"><i style="--sw: #f7b500"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Green" title="Green" data-value="#17a65b"><i style="--sw: #17a65b"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Teal" title="Teal" data-value="#0fa3a3"><i style="--sw: #0fa3a3"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Blue" title="Blue" data-value="#2f6bff"><i style="--sw: #2f6bff"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Pink" title="Pink" data-value="#f0417f"><i style="--sw: #f0417f"></i></button><button type="button" role="radio" class="sw ink" aria-checked="false" tabindex="-1" aria-label="Ink" title="Ink" data-value="#151413"><i style="--sw: var(--ink)"></i></button></div><b data-accent-name>Orange</b></div>
+            <div class="opt"><span>The bar</span><div class="sws" role="radiogroup" aria-label="The bar’s colour" data-pick="bar"><button type="button" role="radio" class="sw" aria-checked="true" aria-label="Black" title="Black" data-value="black"><i style="--sw: #171615"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="White" title="White" data-value="white"><i style="--sw: #fbfaf9"></i></button><button type="button" role="radio" class="sw" aria-checked="false" tabindex="-1" aria-label="Same as the app" title="Same as the app" data-value="app"><i style="--sw: var(--accent)"></i></button></div></div>
+            <div class="opt"><span>Size</span><div class="seg" role="radiogroup" aria-label="Size" data-pick="size"><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="small">Small</button><button type="button" role="radio" aria-checked="true" data-value="regular">Regular</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="large">Large</button></div></div>
+            <div class="opt"><span>Above it</span><div class="seg" role="radiogroup" aria-label="Above it" data-pick="above"><button type="button" role="radio" aria-checked="true" data-value="both">Both</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="app">App</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="style">Style</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="none">Nothing</button></div></div>
           </div>
         </div>
       </section>
 
-      <!-- 6. Where your voice goes: nowhere. -->
+      <!-- 8. Where your voice goes: nowhere. -->
       <section class="private" id="private" aria-labelledby="private-title">
         <div class="private-grid">
           <div class="private-copy" data-private-copy>
@@ -189,7 +308,7 @@
               <li><svg class="no-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#no-cloud" /></svg>No Kalima servers.</li>
               <li><svg class="no-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#no-track" /></svg>No tracking.</li>
             </ul>
-            <p class="side-note">Choose a cloud model for Tidy up and only text goes, with your own key.</p>
+            <p class="side-note">Pick a cloud model for the clean-up and only text goes, with your own key.</p>
             <a class="text-link" href="https://github.com/yeegz/kalima">
               <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh" /></svg>Open source, MIT ↗
             </a>
@@ -198,15 +317,15 @@
             <svg class="boundary" aria-hidden="true"><rect pathLength="1" /></svg>
             <span class="boundary-label" aria-hidden="true">Your computer</span>
             <picture>
-              <source srcset="/img/models-dark.png" media="(prefers-color-scheme: dark)" data-dark-src="/img/models-dark.png" data-light-src="/img/models-light.png" />
-              <img src="/img/models-light.png" width="1960" height="1360" loading="lazy" decoding="async"
-                alt="Kalima’s Models page: speech models that run on this Mac, graded for English and Arabic." data-shot-img />
+              <source srcset="/img/models-dark.webp" media="(prefers-color-scheme: dark)" data-dark-src="/img/models-dark.webp" data-light-src="/img/models-light.webp" />
+              <img src="/img/models-light.webp" width="2200" height="1440" loading="lazy" decoding="async"
+                alt="Kalima’s Models page: speech models that run on this Mac, graded for each language you speak." data-shot-img />
             </picture>
           </figure>
         </div>
       </section>
 
-      <!-- 6. Get it. -->
+<!-- 9. Get it. -->
       <section class="get" id="download" aria-labelledby="get-title">
         <div class="plate" data-plate aria-hidden="true">
           <svg viewBox="0 0 72 60" class="plate-mark">
@@ -272,6 +391,24 @@
 
     <!-- Glyphs. Apple, Linux and GitHub marks are the official paths (Simple Icons). -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="g-people" viewBox="0 0 16 16"><path d="M6 3.2 A2 2 0 1 1 5.99 3.2 Z M2.5 13 A3.5 3.5 0 0 1 9.5 13 M11 4 A1.6 1.6 0 1 1 10.99 4 Z M10.6 9.3 A3 3 0 0 1 13.6 12.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-cap" viewBox="0 0 16 16"><path d="M1.8 6.2 L8 3.2 L14.2 6.2 L8 9.2 Z M4.6 7.6 V11 C6.4 12.6 9.6 12.6 11.4 11 V7.6 M14.2 6.2 V9.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-voice" viewBox="0 0 16 16"><path d="M3.9 2.8 H12.1 A1.5 1.5 0 0 1 13.6 4.3 V9.5 A1.5 1.5 0 0 1 12.1 11 H8 L4.9 13.6 V11 H3.9 A1.5 1.5 0 0 1 2.4 9.5 V4.3 A1.5 1.5 0 0 1 3.9 2.8 Z M5.6 6 V7.8 M8 5 V8.8 M10.4 6 V7.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-keys" viewBox="0 0 16 16"><path d="M2.5 4.5 H13.5 V11.5 H2.5 Z M5 7 H5.1 M8 7 H8.1 M11 7 H11.1 M5.5 9.5 H10.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-book" viewBox="0 0 16 16"><path d="M3 3.7 A1.2 1.2 0 0 1 4.2 2.5 H13 V11.4 H4.2 A1.2 1.2 0 0 0 3 12.6 A1.1 1.1 0 0 0 4.2 13.5 H13 M8 5 V9 M6 7 H10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-person" viewBox="0 0 16 16"><path d="M8 2.6 A2.7 2.7 0 1 1 7.99 2.6 Z M2.9 13.4 A5.1 4.6 0 0 1 13.1 13.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-edit" viewBox="0 0 16 16"><path d="M3 13 L3.6 10.2 L10.4 3.4 A1.5 1.5 0 0 1 12.6 5.6 L5.8 12.4 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-play" viewBox="0 0 16 16"><path d="M5.2 3.4 L12.4 8 L5.2 12.6 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-file" viewBox="0 0 16 16"><path d="M4.2 2.5 H9.4 L12.5 5.6 V13.5 H4.2 Z M9.4 2.5 V5.6 H12.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-calendar" viewBox="0 0 16 16"><path d="M3.8 3.6 H12.2 A1.2 1.2 0 0 1 13.4 4.8 V12.2 A1.2 1.2 0 0 1 12.2 13.4 H3.8 A1.2 1.2 0 0 1 2.6 12.2 V4.8 A1.2 1.2 0 0 1 3.8 3.6 Z M2.6 6.9 H13.4 M5.6 2.2 V4.6 M10.4 2.2 V4.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-search" viewBox="0 0 16 16"><path d="M7 2.8 A4.2 4.2 0 1 1 6.99 2.8 Z M10.1 10.1 L13.4 13.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-check" viewBox="0 0 16 16"><path d="M3.4 8.4 L6.5 11.4 L12.6 4.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-said" viewBox="0 0 16 16"><path d="M3.9 3 H12.1 A1.4 1.4 0 0 1 13.5 4.4 V9.4 A1.4 1.4 0 0 1 12.1 10.8 H8 L5 13.4 V10.8 H3.9 A1.4 1.4 0 0 1 2.5 9.4 V4.4 A1.4 1.4 0 0 1 3.9 3 Z M5.3 5.9 H10.7 M5.3 8 H8.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-voices" viewBox="0 0 16 16"><path d="M3.4 2.6 H9 A1 1 0 0 1 10 3.6 V6.6 A1 1 0 0 1 9 7.6 H6 L3.8 9.4 V7.6 H3.4 A1 1 0 0 1 2.4 6.6 V3.6 A1 1 0 0 1 3.4 2.6 Z M12.2 6.4 H12.6 A1 1 0 0 1 13.6 7.4 V10.6 A1 1 0 0 1 12.6 11.6 H12.2 V13.4 L10 11.6 H7.4 A1 1 0 0 1 6.4 10.6 V10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-wave" viewBox="0 0 16 16"><path d="M2.5 8 H3.5 M5.5 5.2 V10.8 M8 2.8 V13.2 M10.5 5.2 V10.8 M12.5 8 H13.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-flag" viewBox="0 0 16 16"><path d="M3.5 14 V2.5 M3.5 3 H12 L10.5 5.75 L12 8.5 H3.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-speaker" viewBox="0 0 16 16"><path d="M2.5 6 H5 L8.5 3 V13 L5 10 H2.5 Z M10.8 5.7 A3.3 3.3 0 0 1 10.8 10.3 M12.6 3.9 A6 6 0 0 1 12.6 12.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="g-folder" viewBox="0 0 16 16"><path d="M2.5 4.5 A1 1 0 0 1 3.5 3.5 H6.5 L8 5 H12.5 A1 1 0 0 1 13.5 6 V11.5 A1 1 0 0 1 12.5 12.5 H3.5 A1 1 0 0 1 2.5 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="mark" viewBox="0 0 72 60">
         <rect x="22" y="2" width="12" height="12" rx="2" transform="rotate(45 28 8)" />
         <rect x="38" y="2" width="12" height="12" rx="2" transform="rotate(45 44 8)" />

@@ -1,11 +1,20 @@
 /**
- * One take, two languages. Their message slides in, you're typing, and your
- * reply arrives whole, as a message does. Then a bracket is drawn under each
- * part, Arabic first (it reads first), naming the language it was heard in.
+ * One take, two languages, for the pair you pick. Their message slides in,
+ * you're typing, and your reply arrives whole, as a message does. Then a
+ * bracket is drawn under each part, naming the language it was heard in.
  * Below, the app's own languages light up once, in a wave from the middle.
  */
-import { back, clamp01, outCubic, reducedMotion, span } from "../clock";
+import { back, clamp01, clock, loop, outCubic, reducedMotion, span } from "../clock";
 import { playOnce } from "./once";
+import { pickOne, tour } from "./pick";
+
+/** The first half of the reply, and what its language calls itself. */
+const PAIRS: Record<string, { text: string; label: string; rtl?: boolean }> = {
+  es: { text: "Sí, mañana a las diez,", label: "en español" },
+  ar: { text: "إيه، بكرة الساعة عشرة،", label: "بالعربي", rtl: true },
+  hi: { text: "हाँ, कल दस बजे,", label: "हिन्दी में" },
+  fr: { text: "Oui, demain à dix heures,", label: "en français" },
+};
 
 const SVGNS = "http://www.w3.org/2000/svg";
 
@@ -20,10 +29,8 @@ export const langs = () => {
   typing.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
   bubble.before(typing);
   const runs = [...bubble.querySelectorAll<HTMLElement>("[data-run]")];
-  const labels: Record<string, { text: string; lang: string }> = {
-    ar: { text: "بالعربي", lang: "ar" },
-    en: { text: "in English", lang: "en" },
-  };
+  const [first] = runs;
+  let pair = "es";
 
   let paths: SVGPathElement[] = [];
   let tags: HTMLElement[] = [];
@@ -72,9 +79,9 @@ export const langs = () => {
       paths.push(p);
       const tag = document.createElement("span");
       tag.className = "lbl";
-      const l = labels[run.dataset.run ?? "en"];
-      tag.textContent = l.text;
-      tag.lang = l.lang;
+      const own = run === first;
+      tag.textContent = own ? PAIRS[pair].label : "in English";
+      tag.lang = own ? pair : "en";
       tag.style.left = `${xm}px`;
       tag.style.top = `${y + 20}px`;
       layer.append(tag);
@@ -133,6 +140,34 @@ export const langs = () => {
   });
   document.fonts?.ready.then(draw);
   playOnce(chat, END, render, { threshold: 0.6 });
+
+  const picks = document.querySelector<HTMLElement>("[data-pairs]");
+  let stop: (() => void) | null = null;
+  if (picks) {
+    const pairs = pickOne(picks, (next) => {
+      pair = next;
+      const p = PAIRS[pair];
+      first.textContent = p.text;
+      first.lang = pair;
+      first.dir = p.rtl ? "rtl" : "ltr";
+      bubble.dir = p.rtl ? "rtl" : "ltr";
+      stop?.();
+      if (reducedMotion()) {
+        lastT = END;
+        draw();
+        return;
+      }
+      // Only the reply plays again; their message is already there.
+      lastT = SEND;
+      draw();
+      const t0 = clock.now() - SEND;
+      stop = loop.add((now) => {
+        render(Math.min(now - t0, END));
+        return now - t0 < END;
+      });
+    });
+    tour(chat.closest<HTMLElement>("section")!.querySelector<HTMLElement>("[data-langs-demo]") ?? chat, pairs.count, 4400, pairs.go);
+  }
 
   // The app's languages. Kalima means "word", so the stage shows that word in
   // each of them in turn; the names below follow along and pick one on click.

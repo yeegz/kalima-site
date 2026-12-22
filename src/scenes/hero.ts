@@ -1,13 +1,14 @@
 /**
- * The hero: three real takes in three kinds of app, played once each, then at
- * rest. An email gets tidied, a message mixes Arabic and English, a prompt in
- * a code editor comes out as a clear prompt.
+ * The hero: real takes in the kinds of app people talk into. An email gets
+ * tidied, a message mixes two languages, a prompt in a code editor comes out
+ * clear, notes become a list.
  *
  * Each take: the bar opens and listens while what you say drifts up from it,
  * you let go, the bars settle into white diamonds (a wave crest while
  * transcribing, or scattered diamonds swept into line while tidying), it opens
- * to orange with an ink check, and the text lands at the caret word by word.
- * window changes to the next app. After the third take everything stops.
+ * to orange with an ink check, and the text lands at the caret word by word. The
+ * window changes to the next app, for as long as it's on screen. Choosing an
+ * app below the window plays that one take and then rests.
  * The window is sized once for its tallest take, so nothing on the page moves
  * as words land or the app changes.
  *
@@ -15,6 +16,7 @@
  * frame by frame.
  */
 import { KalimaBar, type BarPhase, type BarTone } from "../bar";
+import { Thumb } from "./pick";
 import { back, clamp01, clock, loop, outCubic, reducedMotion, span } from "../clock";
 
 type Take = {
@@ -146,12 +148,12 @@ const TAKES: Take[] = [
     },
   },
   {
-    label: "Arabic",
-    title: "Mama",
+    label: "Français",
+    title: "Maman",
     tone: "plain",
-    said: "وصلت البيت الحمد لله وبكلمك بعد شوي",
-    text: "وصلت البيت الحمد لله، وبكلمك بعد شوي.",
-    build: chat("Today 22:05", "وصلت؟", "ar"),
+    said: "je suis bien rentré merci beaucoup je t’appelle tout à l’heure",
+    text: "Je suis bien rentré, merci beaucoup. Je t’appelle tout à l’heure.",
+    build: chat("Today 22:05", "Tu es bien rentré ?", "fr"),
   },
 ];
 
@@ -261,12 +263,15 @@ export const hero = () => {
   };
 
   let current = -1;
+  /** Moves the highlight below the window along with the take. */
+  let follow: ((i: number) => void) | null = null;
   let auto = true;
   const show = (i: number) => {
     if (i === current) return;
     current = i;
     built.forEach((b, j) => (b.scene.hidden = j !== i));
     const b = built[i];
+    follow?.(i);
     titleEl.textContent = b.take.title;
     saidEl.replaceChildren(b.saidLine);
     bar.tone = b.take.tone;
@@ -276,7 +281,7 @@ export const hero = () => {
   /** Draw take `i` at `t` ms into it. */
   const render = (i: number, t: number) => {
     show(i);
-    const { tl, said, words, breaks, caret, take } = built[i];
+    const { tl, said, words, breaks, caret } = built[i];
     said.forEach((w, k) => {
       const at = PRESS + 260 + k * WORD_MS;
       const inP = outCubic(span(t, at, at + 260));
@@ -301,18 +306,12 @@ export const hero = () => {
     const blinking = t > 250 && t < tl.release;
     caret.style.opacity = blinking && Math.floor((t - 250) / 530) % 2 ? "0.15" : "1";
 
-    // The light under the window: up while you talk, a bloom as it lands.
-    const talkGlow = 0.25 * outCubic(span(t, PRESS, PRESS + 500)) * (1 - outCubic(span(t, tl.release, tl.done)));
-    const bloom = Math.sin(Math.PI * span(t, tl.done, tl.done + 1400)) * (take.tone === "ai" ? 0.9 : 0.45);
-    root.style.setProperty("--glow", (0.75 + talkGlow + bloom).toFixed(3));
-    root.style.setProperty("--glow-scale", (1 + 0.08 * bloom).toFixed(3));
-
     setBar(t < PRESS ? "hidden" : t < tl.release ? "talk" : t < tl.done ? "work" : t < tl.fold ? "done" : "hidden");
   };
 
-  // The headline's full stops fall in with the first take's words.
+  // The headline's full stops fall in as the page opens.
   const dots = (t: number) => {
-    const at = built[0].tl.land + 300;
+    const at = 450;
     headDots.forEach((d, k) => {
       const a = at + k * 140;
       const p = span(t, a, a + 520);
@@ -414,6 +413,17 @@ export const hero = () => {
     return;
   }
 
+  const apps = root.querySelector<HTMLElement>("[data-apps]");
+  if (apps) {
+    const all = [...apps.querySelectorAll<HTMLButtonElement>("button")];
+    const thumb = new Thumb(apps);
+    follow = (i) => {
+      all.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+      thumb.move(all[i]);
+    };
+    all.forEach((b, i) => b.addEventListener("click", () => ((resumeAt = -1), play(i, false))));
+    follow(Math.max(0, current));
+  }
   dots(0);
   const go = () => requestAnimationFrame(() => play(0, true));
   // Keep going while the hero is on screen and the tab is open; rest otherwise.

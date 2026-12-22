@@ -2,18 +2,19 @@
  * Styles: the same kind of take, written for five kinds of app. The samples are
  * the app's own (handy-fork src/i18n/locales/en/styles.json).
  *
- * The tab's thumb springs to the one you pick; the card takes the app's colour,
+ * The tab's thumb springs to the one you pick; what you said is above,
  * the new words rise in, and the card's height springs to fit.
  */
 import { Spring, back, clamp01, clock, loop, outCubic, reducedMotion, span } from "../clock";
 import { playOnce } from "./once";
+import { Thumb, tour } from "./pick";
 
 type Cat = "personal" | "work" | "email" | "ai" | "other";
 /** Chrome parts: [kind, text] where kind is "who" (the coloured plate), "b" (name) or "s" (quiet text). */
 type Part = ["who" | "b" | "s", string];
-const CATS: Record<Cat, { color: string; chrome: Part[]; variants: [string, string][] }> = {
+const CATS: Record<Cat, { said: string; chrome: Part[]; variants: [string, string][] }> = {
   personal: {
-    color: "#34c759",
+    said: "um hey are you free for lunch tomorrow let’s do 11 no wait 12 if that works for you",
     chrome: [["who", "L"], ["b", "Lina"]],
     variants: [
       ["Formal", "Hey, are you free for lunch tomorrow? Let’s do 12 if that works for you."],
@@ -22,39 +23,39 @@ const CATS: Record<Cat, { color: string; chrome: Part[]; variants: [string, stri
     ],
   },
   work: {
-    color: "#ff9f0a",
+    said: "um hey team so the build is ready for review can you like take a look before 3",
     chrome: [["who", "#"], ["b", "launch"], ["s", "Team chat"]],
     variants: [
-      ["Formal", "Hi team, the build is ready for review. Could you take a look before 3?"],
+      ["Professional", "Hey team, the build is ready for review. Could you take a look before 3?"],
       ["Casual", "Hey team, build is ready for review. Can you look before 3?"],
-      ["Just my words", "hey team the build is ready for review can you look before 3"],
+      ["Word for word", "Hey team, so the build is ready for review. Can you like take a look before 3?"],
     ],
   },
   email: {
-    color: "#0a84ff",
-    chrome: [["s", "To"], ["b", "Lina"], ["s", "· Launch"]],
+    said: "hi Sara um so I looked at the draft and I think could we move the launch to Tuesday no sorry Thursday thanks",
+    chrome: [["s", "To"], ["b", "Sara"], ["s", "· Launch"]],
     variants: [
-      ["Formal", "Hi Lina,\n\nI looked at the draft. Could we move the launch to Thursday?\n\nThanks,\nAdam"],
-      ["Friendly", "Hi Lina!\n\nLooked at the draft. Can we move the launch to Thursday?\n\nAdam"],
-      ["Short", "Lina, can we move the launch to Thursday? A"],
+      ["Formal", "Hi Sara,\n\nI looked at the draft. Could we move the launch to Thursday?\n\nThanks,\nAlex"],
+      ["Friendly", "Hi Sara,\n\nLooked at the draft, and I think we could move the launch to Thursday?\n\nThanks,\nAlex"],
+      ["Short", "Sara, I looked at the draft. Could we move the launch to Thursday?"],
     ],
   },
   ai: {
-    color: "#30b0c7",
-    chrome: [["who", "›"], ["b", "Prompt"], ["s", "in your editor"]],
+    said: "um so the login page keeps logging people out after like a minute and on phones the button goes off the screen maybe it’s the token I’m not sure and don’t touch the signup page",
+    chrome: [["who", "›"], ["b", "Prompt"], ["s", "in your AI app"]],
     variants: [
-      ["Clear prompt", "Find out why the login test fails in `auth.ts` and fix it.\n- I suspect the token expires too early"],
-      ["Clean", "Can you check why the login test fails in `auth.ts`? I think the token expires too early."],
-      ["Just my words", "um can you check why the login test fails in auth dot ts I think the token expires too early"],
+      ["Full prompt", "Fix the login page, where people are logged out after about a minute and the button runs off the screen on phones.\n\n- Find out why people are logged out so soon. The token may be the cause, so confirm that before changing it.\n- Keep the login button fully visible on phones.\n- Do not change the signup page.\n\nCheck that people stay logged in for longer than a minute and that the whole button shows on a phone."],
+      ["Clean", "The login page keeps logging people out after a minute, and on phones the button goes off the screen. Maybe it’s the token, I’m not sure. Don’t touch the signup page."],
+      ["Word for word", "So the login page keeps logging people out after like a minute, and on phones the button goes off the screen. Maybe it’s the token, I’m not sure. And don’t touch the signup page."],
     ],
   },
   other: {
-    color: "#e0b100",
+    said: "okay so for tomorrow um call the bank book the flight to Cairo and oh yeah renew the domain",
     chrome: [["who", "N"], ["b", "Notes"], ["s", "Tomorrow"]],
     variants: [
       ["Clean", "For tomorrow: call the bank, book the flight to Cairo, renew the domain."],
-      ["As a list", "For tomorrow:\n- Call the bank\n- Book the flight to Cairo\n- Renew the domain"],
-      ["Just my words", "for tomorrow call the bank book the flight to cairo renew the domain"],
+      ["List", "For tomorrow:\n- Call the bank\n- Book the flight to Cairo\n- Renew the domain"],
+      ["Word for word", "Okay, so for tomorrow, call the bank, book the flight to Cairo, and oh yeah, renew the domain."],
     ],
   },
 };
@@ -86,16 +87,15 @@ export const styles = () => {
   const stage = document.querySelector<HTMLElement>("[data-style-stage]");
   if (!tabs || !section || !stage) return;
   const buttons = [...tabs.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-  const thumb = tabs.querySelector<HTMLElement>("[data-thumb]")!;
   const card = stage.querySelector<HTMLElement>("[data-style-card]")!;
   const chrome = stage.querySelector<HTMLElement>("[data-style-chrome]")!;
   const textEl = stage.querySelector<HTMLElement>("[data-style-text]")!;
+  const saidEl = stage.querySelector<HTMLElement>("[data-style-said]")!;
   const variantsEl = stage.querySelector<HTMLElement>("[data-variants]")!;
-  const SHORT: Record<string, string> = { ai: "AI", other: "Other" };
+  const SHORT: Record<string, string> = { work: "Work", ai: "AI", other: "Other" };
 
   buttons.forEach((b) => {
     const c = b.dataset.cat as Cat;
-    b.style.setProperty("--tab-c", CATS[c].color);
     const label = b.querySelector("span")!;
     label.dataset.long = label.textContent ?? "";
     if (SHORT[c]) label.dataset.short = SHORT[c];
@@ -111,40 +111,16 @@ export const styles = () => {
   let cat: Cat = "personal";
   let variant = 0;
 
-  // The thumb: two springs, for where it is and how wide.
-  const tx = new Spring(0, 260, 26);
-  const tw = new Spring(0, 260, 26);
-  let thumbRunning = false;
-  const paintThumb = () => {
-    thumb.style.transform = `translateX(${tx.value.toFixed(2)}px)`;
-    thumb.style.width = `${tw.value.toFixed(2)}px`;
-  };
-  const placeThumb = (instant: boolean) => {
-    const b = buttons.find((x) => x.dataset.cat === cat)!;
-    tx.target = b.offsetLeft;
-    tw.target = b.offsetWidth;
-    if (instant || reducedMotion()) {
-      tx.snap(tx.target);
-      tw.snap(tw.target);
-    }
-    paintThumb();
-    if (thumbRunning || (tx.settled() && tw.settled())) return;
-    thumbRunning = true;
-    loop.add((_, dt) => {
-      const a = tx.step(dt);
-      const c = tw.step(dt);
-      paintThumb();
-      if (a && c) thumbRunning = false;
-      return !(a && c);
-    });
-  };
+  const thumb = new Thumb(tabs);
+  const placeThumb = (instant: boolean) => thumb.move(buttons.find((x) => x.dataset.cat === cat)!, instant);
+  const pickThumb = new Thumb(variantsEl);
 
   const height = new Spring(0, 220, 25);
   let heightRunning = false;
   let wordsAnim: (() => void) | null = null;
 
-  const renderVariants = () => {
-    variantsEl.replaceChildren();
+  const renderVariants = (first: boolean) => {
+    variantsEl.replaceChildren(pickThumb.el);
     CATS[cat].variants.forEach(([name], i) => {
       const b = el("button", undefined, name);
       b.type = "button";
@@ -154,6 +130,7 @@ export const styles = () => {
       b.addEventListener("click", () => show(cat, i));
       variantsEl.append(b);
     });
+    pickThumb.move(variantsEl.children[variant + 1] as HTMLElement, first);
   };
 
   const show = (next: Cat, v: number, first = false, entering = false) => {
@@ -161,7 +138,7 @@ export const styles = () => {
     cat = next;
     variant = v;
     const c = CATS[cat];
-    section.style.setProperty("--cat", c.color);
+    saidEl.textContent = c.said;
     card.dataset.cat = cat;
     buttons.forEach((b) => {
       const on = b.dataset.cat === cat;
@@ -171,8 +148,8 @@ export const styles = () => {
     stage.setAttribute("aria-labelledby", `tab-${cat}`);
     placeThumb(first);
     const keepFocus = document.activeElement?.closest("[data-variants]") != null;
-    renderVariants();
-    if (keepFocus) (variantsEl.children[variant] as HTMLElement)?.focus();
+    renderVariants(first);
+    if (keepFocus) (variantsEl.children[variant + 1] as HTMLElement)?.focus();
 
     const before = card.getBoundingClientRect().height;
     if (changedCat || first) {
@@ -271,8 +248,7 @@ export const styles = () => {
         card.style.opacity = clamp01(c * 2.5).toFixed(3);
         if (t > 120 && !swept) {
           swept = true;
-          tx.snap(0);
-          tw.snap(24);
+          thumb.tuck();
           placeThumb(false);
           show(cat, variant, false, true);
         }
@@ -280,8 +256,28 @@ export const styles = () => {
       { threshold: 0.4 },
     );
   }
+  // Room for the longest sample, so going through them never moves the page.
+  const reserve = () => {
+    const [c, v] = [cat, variant];
+    stage.style.minHeight = "";
+    let tallest = 0;
+    (Object.keys(CATS) as Cat[]).forEach((k) =>
+      CATS[k].variants.forEach((_, i) => {
+        show(k, i, true);
+        tallest = Math.max(tallest, stage.offsetHeight);
+      }),
+    );
+    stage.style.minHeight = `${Math.ceil(tallest)}px`;
+    show(c, v, true);
+  };
+  reserve();
+  document.fonts?.ready.then(reserve);
+  let wide = innerWidth;
   addEventListener("resize", () => {
+    if (innerWidth === wide) return;
+    wide = innerWidth;
     fitLabels();
-    placeThumb(true);
+    reserve();
   });
+  if (body) tour(body, buttons.length, 3800, (i) => show(buttons[i].dataset.cat as Cat, 0));
 };
