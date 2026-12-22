@@ -28,10 +28,18 @@ const DISMISS_MS = 150;
 const SPEAKING_HOLD_MS = 450;
 const CREST_MS = 1050;
 const INK = [247, 246, 242];
-const ACCENT = [10, 132, 255];
+const ACCENT = [255, 106, 26];
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const outCubic = (p: number) => 1 - Math.pow(1 - clamp(p), 3);
+const smoothstep = (p: number) => {
+  const c = clamp(p);
+  return c * c * (3 - 2 * c);
+};
+const inOutCubic = (p: number) => {
+  const c = clamp(p);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
 const back = (p: number) => {
   const c1 = 1.3;
   const c3 = c1 + 1;
@@ -62,6 +70,7 @@ type Frame = {
   goals: number[];
   barO: number[];
   colors: string[];
+  turn: number;
 };
 type Inner = "rest" | "talk" | "work" | "done" | "fold" | "dismiss" | "peek" | "unpeek";
 
@@ -93,7 +102,7 @@ const frame = (
     w = HANDLE.w + (TALK.w - HANDLE.w) * k;
     h = HANDLE.h + (TALK.h - HANDLE.h) * k;
   } else if (phase === "work") {
-    const e = outCubic(tp / 220);
+    const e = inOutCubic(tp / 260);
     k = 1;
     w = start.w + (WORK.w - start.w) * e;
     h = start.h + (WORK.h - start.h) * e;
@@ -120,7 +129,7 @@ const frame = (
   const goals: number[] = [];
   const barO: number[] = [];
   const colors: string[] = [];
-  const crest = ((Math.max(0, tp - 160) % CREST_MS) / CREST_MS) * (BARS + 4) - 2;
+  const crest = ((Math.max(0, tp - 220) % CREST_MS) / CREST_MS) * (BARS + 4) - 2;
   for (let i = 0; i < BARS; i++) {
     const d = fromMid(i);
     let goal = BASE_BAR_H;
@@ -138,7 +147,7 @@ const frame = (
       }
     } else if (phase === "work") {
       const bump = Math.exp(-Math.pow(i - crest, 2) / 1.5);
-      const settled = clamp((tp - 120) / 160);
+      const settled = smoothstep((tp - 190) / 220);
       goal = BASE_BAR_H + 5 * bump * settled;
       o = 0.5 + 0.5 * Math.max(bump * settled, 1 - settled);
       if (tone === "ai") ck = settled * (0.3 + 0.7 * bump);
@@ -173,6 +182,7 @@ const frame = (
     goals,
     barO,
     colors,
+    turn: phase === "work" ? smoothstep((tp - 120) / 140) : 0,
   };
 };
 
@@ -242,9 +252,13 @@ export class KalimaBar {
     el.dataset.tone = this.tone;
     el.dataset.phase = this.phase;
     this.bars.forEach((b, i) => {
+      const dotness = clamp(1 - (hs[i] - BASE_BAR_H) / 6);
+      const barTurn = f.turn * dotness;
       b.style.height = `${hs[i].toFixed(2)}px`;
       b.style.opacity = f.barO[i].toFixed(3);
       b.style.background = f.colors[i];
+      b.style.transform = `rotate(${(barTurn * 45).toFixed(1)}deg)`;
+      b.style.borderRadius = `${(2 - barTurn).toFixed(2)}px`;
     });
     this.fillEl.style.opacity = f.fill.toFixed(3);
     this.checkEl.style.opacity = f.checkO.toFixed(3);
@@ -293,8 +307,9 @@ export class KalimaBar {
       return;
     }
     if (inner === "work" && from === "talk") {
-      this.heights.fill(BASE_BAR_H);
-      this.speeds.fill(0);
+      for (let i = 0; i < BARS; i++) {
+        this.speeds[i] = Math.min(0, this.speeds[i]);
+      }
     }
     let t0 = clock.now();
     let restAt = 0;
@@ -339,8 +354,9 @@ export class KalimaBar {
         // A spring, as in the app: stiff going up, softer and fully damped
         // coming down, stepped finely so a late frame stays stable.
         const rising = goal > hs[i];
-        const stiffness = rising ? 900 : 260;
-        const damping = rising ? 38 : 34;
+        const settling = inner === "work" && !rising;
+        const stiffness = rising ? 900 : settling ? 460 : 260;
+        const damping = rising ? 38 : settling ? 43 : 34;
         let left = Math.min(dt, 64) / 1000;
         while (left > 0) {
           const step = Math.min(left, 1 / 240);

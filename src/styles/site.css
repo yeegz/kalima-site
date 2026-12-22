@@ -3,38 +3,38 @@
 @import "@fontsource-variable/alexandria/wght.css";
 
 :root {
-  --ground: #f5f5f3;
+  --ground: #f7f6f5;
   --surface: #ffffff;
-  --sunk: #eceef2;
-  --ink: #141416;
-  --ink2: #55555c;
-  --ink3: #6b6b73;
-  --line: rgba(20, 22, 30, 0.09);
-  --accent: #0a7cf2;
+  --sunk: #efeeed;
+  --ink: #151413;
+  --ink2: #5e5d5c;
+  --ink3: #6d6c6b;
+  --line: rgba(24, 23, 22, 0.08);
+  --accent: #ff6a1a;
   /* Accent for small text: dark enough for 4.5:1 on the ground. */
-  --accent-ink: #0063d1;
-  --accent-hi: #3d9bff;
-  --accentRing: rgba(0, 122, 255, 0.4);
-  --glass: rgba(255, 255, 255, 0.72);
-  --btnBg: #141416;
-  --btnInk: #ffffff;
-  --btnEdge: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1.5px 0 #5c5c63, 0 2px 6px rgba(0, 0, 0, 0.12);
-  --btnHover: rgba(255, 255, 255, 0.1);
-  --lift: 0 0 0 0.5px rgba(16, 18, 26, 0.08), 0 2px 4px rgba(16, 18, 26, 0.04), 0 14px 34px rgba(16, 18, 26, 0.1);
-  --float: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(16, 18, 26, 0.12);
-  --stage-shadow: 0 0 0 0.5px rgba(16, 18, 26, 0.1), 0 2px 6px rgba(16, 18, 26, 0.04),
-    0 30px 60px -12px rgba(16, 18, 26, 0.22), 0 60px 120px -40px rgba(10, 70, 160, 0.18);
+  --accent-ink: #c2410c;
+  --accent-hi: #ff8a47;
+  --accentRing: rgba(194, 65, 12, 0.35);
+  --glass: rgba(255, 255, 255, 0.78);
+  --btnBg: #ff6a1a;
+  --btnInk: #1c0b02;
+  --btnEdge: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 2px 6px rgba(20, 19, 18, 0.12);
+  --btnHover: rgba(255, 255, 255, 0.14);
+  --lift: 0 0 0 0.5px rgba(20, 19, 18, 0.08), 0 2px 4px rgba(20, 19, 18, 0.04), 0 14px 34px rgba(20, 19, 18, 0.1);
+  --float: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(20, 19, 18, 0.12);
+  --stage-shadow: 0 0 0 0.5px rgba(20, 19, 18, 0.1), 0 2px 6px rgba(20, 19, 18, 0.04),
+    0 30px 60px -12px rgba(20, 19, 18, 0.18), 0 50px 100px -40px rgba(20, 19, 18, 0.12);
   --bar-ring: rgba(0, 0, 0, 0);
-  --bar-rest: #2a2a2e;
-  --pool: rgba(10, 124, 242, 0.1);
-  --theirs: #e9e9ed;
-  --select: rgba(20, 20, 22, 0.06);
+  --bar-rest: #2a2928;
+  --pool: rgba(255, 106, 26, 0.1);
+  --theirs: #efeeed;
+  --select: rgba(21, 20, 19, 0.06);
   --sheen: rgba(255, 255, 255, 0.9);
   --thumb: #ffffff;
-  --grain: 0.16;
+  --grain: 0.14;
   --grain-blend: multiply;
-  --well: #f3f3f1;
-  --thumb-edge: 0 0 0 0.5px rgba(16, 18, 26, 0.08), 0 1px 2px rgba(16, 18, 26, 0.06), 0 6px 16px rgba(16, 18, 26, 0.07);
+  --well: #f5f4f3;
+  --thumb-edge: 0 0 0 0.5px rgba(20, 19, 18, 0.08), 0 1px 2px rgba(20, 19, 18, 0.06), 0 6px 16px rgba(20, 19, 18, 0.07);
 
   --spring-snappy: linear(0, 0.048, 0.159, 0.297, 0.437, 0.567, 0.68, 0.772, 0.845, 0.9, 0.941, 0.969, 0.988, 1, 1.007, 1.01, 1.011, 1.011, 1.01, 1.008, 1.006, 1.005, 1.004, 1.003, 1);
   --ease-move: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -46,73 +46,75 @@
   color-scheme: light;
 }
 
-/* Dark: deep near-black with a cool brand tint, lit surfaces. Written twice:
+/* Dark: neutral deep charcoal, clean surfaces, calm orange accent. Written twice:
    once for the system setting, once for ?theme=dark. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #0c0c0e;
-    --surface: #16171c;
-    --sunk: #1d1e24;
-    --ink: #f3f3f5;
-    --ink2: #b0b0b8;
-    --ink3: #8c8c96;
+    --ground: #0d0c0b;
+    --surface: #181716;
+    --sunk: #201f1e;
+    --ink: #f4f3f2;
+    --ink2: #a5a4a3;
+    --ink3: #8e8d8c;
     --line: rgba(255, 255, 255, 0.08);
-    --accent: #0a84ff;
-  --accent-ink: #0a84ff;
-    --accent-ink: #0a84ff;
-    --accentRing: rgba(10, 132, 255, 0.55);
-    --glass: rgba(26, 27, 33, 0.72);
-    --btnBg: #f3f3f5;
-    --btnInk: #141416;
-    --btnEdge: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
-    --btnHover: rgba(0, 0, 0, 0.07);
+    --accent: #ff7a2e;
+    --accent-ink: #ff7a2e;
+    --accent-hi: #ff9a5c;
+    --accentRing: rgba(255, 122, 46, 0.45);
+    --glass: rgba(24, 23, 22, 0.78);
+    --btnBg: #ff6a1a;
+    --btnInk: #1c0b02;
+    --btnEdge: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.16), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --btnHover: rgba(255, 255, 255, 0.12);
     --lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 16px 36px rgba(0, 0, 0, 0.45);
     --float: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 14px 34px rgba(0, 0, 0, 0.5);
     --stage-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(255, 255, 255, 0.09),
-      0 30px 70px -10px rgba(0, 0, 0, 0.7), 0 50px 140px -30px rgba(10, 132, 255, 0.22);
+      0 30px 70px -10px rgba(0, 0, 0, 0.72);
     --bar-ring: rgba(255, 255, 255, 0.12);
-    --bar-rest: #3a3a40;
-    --pool: rgba(10, 132, 255, 0.16);
-    --theirs: #26272d;
+    --bar-rest: #3c3b3a;
+    --pool: rgba(255, 122, 46, 0.14);
+    --theirs: #262524;
     --select: rgba(255, 255, 255, 0.08);
     --sheen: rgba(255, 255, 255, 0.14);
-  --thumb: #2c2d34;
-  --grain: 0.1;
-  --grain-blend: screen;
-  --well: #111216;
-  --thumb-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.4);
+    --thumb: #2b2a29;
+    --grain: 0.08;
+    --grain-blend: screen;
+    --well: #11100f;
+    --thumb-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #0c0c0e;
-  --surface: #16171c;
-  --sunk: #1d1e24;
-  --ink: #f3f3f5;
-  --ink2: #b0b0b8;
-  --ink3: #8c8c96;
+  --ground: #0d0c0b;
+  --surface: #181716;
+  --sunk: #201f1e;
+  --ink: #f4f3f2;
+  --ink2: #a5a4a3;
+  --ink3: #8e8d8c;
   --line: rgba(255, 255, 255, 0.08);
-  --accent: #0a84ff;
-  --accentRing: rgba(10, 132, 255, 0.55);
-  --glass: rgba(26, 27, 33, 0.72);
-  --btnBg: #f3f3f5;
-  --btnInk: #141416;
-  --btnEdge: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
-  --btnHover: rgba(0, 0, 0, 0.07);
+  --accent: #ff7a2e;
+  --accent-ink: #ff7a2e;
+  --accent-hi: #ff9a5c;
+  --accentRing: rgba(255, 122, 46, 0.45);
+  --glass: rgba(24, 23, 22, 0.78);
+  --btnBg: #ff6a1a;
+  --btnInk: #1c0b02;
+  --btnEdge: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.16), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --btnHover: rgba(255, 255, 255, 0.12);
   --lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 16px 36px rgba(0, 0, 0, 0.45);
   --float: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 14px 34px rgba(0, 0, 0, 0.5);
   --stage-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(255, 255, 255, 0.09),
-    0 30px 70px -10px rgba(0, 0, 0, 0.7), 0 50px 140px -30px rgba(10, 132, 255, 0.22);
+    0 30px 70px -10px rgba(0, 0, 0, 0.72);
   --bar-ring: rgba(255, 255, 255, 0.12);
-  --bar-rest: #3a3a40;
-  --pool: rgba(10, 132, 255, 0.16);
-  --theirs: #26272d;
+  --bar-rest: #3c3b3a;
+  --pool: rgba(255, 122, 46, 0.14);
+  --theirs: #262524;
   --select: rgba(255, 255, 255, 0.08);
   --sheen: rgba(255, 255, 255, 0.14);
-  --thumb: #2c2d34;
-  --grain: 0.1;
+  --thumb: #2b2a29;
+  --grain: 0.08;
   --grain-blend: screen;
-  --well: #111216;
+  --well: #11100f;
   --thumb-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
@@ -225,6 +227,7 @@ section {
 /* Beside a picture, a heading gets its column's size, not the page's. */
 .tidy-grid .display-2,
 .langs-copy .display-2,
+.notes-copy .display-2,
 .private-copy .display-2 {
   font-size: clamp(2.2rem, 4.3vw, 3.7rem);
   line-height: 1.02;
@@ -240,7 +243,7 @@ section {
   margin-inline-end: 0.01em;
   border-radius: 0.03em;
   background: linear-gradient(135deg, var(--accent-hi), var(--accent) 70%);
-  box-shadow: inset 0 0.02em 0 rgba(255, 255, 255, 0.45), 0 0.04em 0.12em rgba(10, 124, 242, 0.35);
+  box-shadow: inset 0 0.02em 0 rgba(255, 255, 255, 0.4), 0 0.04em 0.12em rgba(255, 106, 26, 0.28);
   transform: rotate(45deg);
   vertical-align: 0.033em;
 }
@@ -773,8 +776,8 @@ main,
   background: var(--bar-rest);
 }
 .kbar[data-tone="ai"]:is([data-phase="work"], [data-phase="done"]) {
-  box-shadow: 0 0 0 1px rgb(10 132 255 / 0.55), 0 1px 0 rgb(255 255 255 / 0.12) inset,
-    0 8px 22px rgb(10 132 255 / 0.22);
+  box-shadow: 0 0 0 1px var(--bar-ring), 0 1px 0 rgb(255 255 255 / 0.12) inset,
+    0 10px 26px rgb(0 0 0 / 0.28);
 }
 .kbar-tick {
   position: relative;
@@ -783,15 +786,15 @@ main,
   width: 4px;
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff, #ebe9e3);
+  background: #fff;
   opacity: 0;
 }
 .kbar-fill {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, #3d9bff, #0a7cf2);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+  background: #ff6a1a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(0 0 0 / 0.08);
   opacity: 0;
   pointer-events: none;
 }
@@ -802,6 +805,9 @@ main,
   color: #fff;
   opacity: 0;
   pointer-events: none;
+}
+.kbar[data-tone="ai"] .kbar-check {
+  color: #1c0b02;
 }
 .kbar-check path {
   stroke-dasharray: 1;
@@ -972,10 +978,10 @@ main,
 }
 .bubble.mine {
   align-self: flex-end;
-  background: linear-gradient(180deg, #2f93ff, #0a7cf2);
+  background: linear-gradient(180deg, #d9520e, #c2410c);
   color: #fff;
   border-bottom-right-radius: 0.4rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 26px -8px rgba(10, 124, 242, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -8px rgba(194, 65, 12, 0.35);
   direction: rtl;
 }
 .run {
@@ -1418,6 +1424,60 @@ main,
   }
 }
 
+/* ---------- 5. Notes & Recordings ---------- */
+.notes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+  text-align: start;
+}
+.notes-copy .display-2 {
+  margin: 0;
+}
+.notes-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink2);
+  font-size: 0.98rem;
+}
+.notes-list li {
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+.notes-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.52em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 1.5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.notes-list b {
+  color: var(--ink);
+  font-weight: 560;
+}
+.notes-shot img {
+  border-radius: 18px;
+  box-shadow: var(--lift);
+}
+@media (max-width: 860px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+  .notes-shot {
+    order: 2;
+  }
+}
+
 /* ---------- 6. Get ---------- */
 .get {
   padding-bottom: clamp(5rem, 10vw, 8rem);
@@ -1430,9 +1490,9 @@ main,
   height: 8rem;
   margin: 0 auto 2.5rem;
   border-radius: 1.9rem;
-  background: radial-gradient(120% 90% at 50% 0%, #2c2d33, #141416 60%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.18),
-    0 24px 50px -10px rgba(0, 0, 0, 0.45), 0 40px 100px -30px rgba(10, 132, 255, 0.4);
+  background: radial-gradient(120% 90% at 50% 0%, #2a2928, #141312 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.18),
+    0 24px 50px -10px rgba(0, 0, 0, 0.45);
 }
 .plate::after {
   content: "";
