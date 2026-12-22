@@ -755,7 +755,7 @@ main,
   overflow: hidden;
   border-radius: 999px;
   /* Lit from above, like a small object on the screen. */
-  background: linear-gradient(180deg, #1d1d21, #111113 70%);
+  background: linear-gradient(180deg, #1f1e1d, #121110 70%);
   /* Ring, top highlight, bottom edge, contact and ambient shadows, and the
      voice: a faint light that swells as you speak. */
   box-shadow:
@@ -774,10 +774,6 @@ main,
 }
 .kbar[data-rest] {
   background: var(--bar-rest);
-}
-.kbar[data-tone="ai"]:is([data-phase="work"], [data-phase="done"]) {
-  box-shadow: 0 0 0 1px var(--bar-ring), 0 1px 0 rgb(255 255 255 / 0.12) inset,
-    0 10px 26px rgb(0 0 0 / 0.28);
 }
 .kbar-tick {
   position: relative;

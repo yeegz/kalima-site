@@ -4,8 +4,9 @@
  * a code editor comes out as a clear prompt.
  *
  * Each take: the bar opens and listens while what you say drifts up from it,
- * you let go, the bar works (blue when the words are being tidied), it checks,
- * and the text lands at the caret word by word, in reading order. Then the
+ * you let go, the bars settle into white diamonds (a wave crest while
+ * transcribing, or scattered diamonds swept into line while tidying), it opens
+ * to orange with an ink check, and the text lands at the caret word by word.
  * window changes to the next app. After the third take everything stops.
  * The window is sized once for its tallest take, so nothing on the page moves
  * as words land or the app changes.
@@ -163,9 +164,9 @@ const SWAP_MS = 560;
 const timeline = (take: Take) => {
   const words = take.said.split(/\s+/).length;
   const release = PRESS + 300 + words * WORD_MS + 150;
-  const done = release + (take.tone === "ai" ? 900 : 420);
-  const land = done + 100;
-  const fold = land + 760;
+  const done = release + (take.tone === "ai" ? 1550 : 1050);
+  const land = done + 160;
+  const fold = done + 620;
   const end = land + LAND_MS + HOLD;
   return { release, done, land, fold, end };
 };
