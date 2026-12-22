@@ -52,24 +52,39 @@ export const look = () => {
   const apply = () => applyLook(now);
   box.querySelectorAll<HTMLElement>("[data-pick]").forEach((row) => {
     const what = row.dataset.pick!;
-    pickOne(
-      row,
-      (value) => {
-      if (what === "accent") {
-        now.accent = value;
-        const name = row.querySelector<HTMLElement>('[aria-checked="true"]')?.getAttribute("aria-label");
-        const said = box.querySelector<HTMLElement>("[data-accent-name]");
-        if (said && name) said.textContent = name;
-      }
+    const own = row.querySelector<HTMLInputElement>("[data-own]");
+    const name = row.parentElement!.querySelector<HTMLElement>("[data-pick-name]");
+    const use = (value: string) => {
+      if (what === "accent") now.accent = value;
       if (what === "bar") now.bar = value;
       if (what === "size") now.size = value as Look["size"];
       if (what === "above") slot.parentElement!.dataset.above = value;
       apply();
-      play();
+    };
+    pickOne(
+      row,
+      (value) => {
+        own?.parentElement!.removeAttribute("data-on");
+        const label = row.querySelector('[aria-checked="true"]')?.getAttribute("aria-label");
+        if (name && label) name.textContent = label;
+        use(value);
+        play();
       },
       // Diamonds wear a ring instead of the sliding highlight.
       { thumb: !row.classList.contains("sws") },
     );
+    if (!own) return;
+    // Any colour at all, from the computer's own picker, as in the app.
+    const mine = () => {
+      row.querySelectorAll("[aria-checked]").forEach((b) => b.setAttribute("aria-checked", "false"));
+      own.parentElement!.setAttribute("data-on", "");
+      own.parentElement!.style.setProperty("--sw", own.value);
+      if (name) name.textContent = "Your own";
+      use(own.value);
+    };
+    own.addEventListener("click", mine);
+    own.addEventListener("input", mine);
+    own.addEventListener("change", play);
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", apply);
   if (reducedMotion()) return;
