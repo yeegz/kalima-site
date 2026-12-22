@@ -1,66 +1,66 @@
 {
-  "version": "0.1.11",
-  "notes": "https://github.com/yeegz/kalima/releases/tag/v0.1.11",
+  "version": "0.2.0",
+  "notes": "https://github.com/yeegz/kalima/releases/tag/v0.2.0",
   "files": {
     "macArm": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_aarch64.dmg",
-      "size": 16117778,
-      "name": "Kalima_0.1.11_aarch64.dmg"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_aarch64.dmg",
+      "size": 16239270,
+      "name": "Kalima_0.2.0_aarch64.dmg"
     },
     "macIntel": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_x64.dmg",
-      "size": 16412179,
-      "name": "Kalima_0.1.11_x64.dmg"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_x64.dmg",
+      "size": 16478292,
+      "name": "Kalima_0.2.0_x64.dmg"
     },
     "winX64": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_x64-setup.exe",
-      "size": 18062326,
-      "name": "Kalima_0.1.11_x64-setup.exe"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_x64-setup.exe",
+      "size": 18148327,
+      "name": "Kalima_0.2.0_x64-setup.exe"
     },
     "winArm": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_arm64-setup.exe",
-      "size": 11923587,
-      "name": "Kalima_0.1.11_arm64-setup.exe"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_arm64-setup.exe",
+      "size": 12000688,
+      "name": "Kalima_0.2.0_arm64-setup.exe"
     },
     "winX64Msi": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_x64_en-US.msi",
-      "size": 34107392,
-      "name": "Kalima_0.1.11_x64_en-US.msi"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_x64_en-US.msi",
+      "size": 34197504,
+      "name": "Kalima_0.2.0_x64_en-US.msi"
     },
     "winArmMsi": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_arm64_en-US.msi",
-      "size": 16977920,
-      "name": "Kalima_0.1.11_arm64_en-US.msi"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_arm64_en-US.msi",
+      "size": 17063936,
+      "name": "Kalima_0.2.0_arm64_en-US.msi"
     },
     "linuxX64": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_amd64.AppImage",
-      "size": 114178552,
-      "name": "Kalima_0.1.11_amd64.AppImage"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_amd64.AppImage",
+      "size": 114252280,
+      "name": "Kalima_0.2.0_amd64.AppImage"
     },
     "linuxArm": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_aarch64.AppImage",
-      "size": 111057416,
-      "name": "Kalima_0.1.11_aarch64.AppImage"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_aarch64.AppImage",
+      "size": 111135240,
+      "name": "Kalima_0.2.0_aarch64.AppImage"
     },
     "debX64": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_amd64.deb",
-      "size": 36023708,
-      "name": "Kalima_0.1.11_amd64.deb"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_amd64.deb",
+      "size": 36101554,
+      "name": "Kalima_0.2.0_amd64.deb"
     },
     "rpmX64": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima-0.1.11-1.x86_64.rpm",
-      "size": 94720197,
-      "name": "Kalima-0.1.11-1.x86_64.rpm"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima-0.2.0-1.x86_64.rpm",
+      "size": 94865409,
+      "name": "Kalima-0.2.0-1.x86_64.rpm"
     },
     "debArm": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima_0.1.11_arm64.deb",
-      "size": 31109282,
-      "name": "Kalima_0.1.11_arm64.deb"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima_0.2.0_arm64.deb",
+      "size": 31196946,
+      "name": "Kalima_0.2.0_arm64.deb"
     },
     "rpmArm": {
-      "url": "https://github.com/yeegz/kalima/releases/download/v0.1.11/Kalima-0.1.11-1.aarch64.rpm",
-      "size": 79824477,
-      "name": "Kalima-0.1.11-1.aarch64.rpm"
+      "url": "https://github.com/yeegz/kalima/releases/download/v0.2.0/Kalima-0.2.0-1.aarch64.rpm",
+      "size": 79955545,
+      "name": "Kalima-0.2.0-1.aarch64.rpm"
     }
   }
 }
