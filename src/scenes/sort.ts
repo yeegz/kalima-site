@@ -27,6 +27,7 @@ export const sort = () => {
   const all = (q: string) => [...stage.querySelectorAll<HTMLElement>(q)];
   const ribbon = one("[data-ribbon]");
   const lines = all("[data-line]");
+  const named = all("[data-named]");
   const rows = all("[data-row]");
   const ghosts = all("[data-ghost]");
   const layer = one("[data-carry]");
@@ -106,6 +107,10 @@ export const sort = () => {
       // The marked words reach a little past their line; leave them room.
       line.style.clipPath = k >= 1 ? "" : `inset(-4px ${((1 - k) * 100).toFixed(1)}% -4px -8px)`;
     });
+
+    // Named once, while it listens; the next line already has the name.
+    const name = span(hear, 0.56, 0.7);
+    named.forEach((b) => b.style.setProperty("--named", outCubic(name).toFixed(3)));
 
     const each = (SORT[1] - SORT[0]) / LINES;
     rows.forEach((row, i) => {

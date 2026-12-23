@@ -1621,6 +1621,20 @@ main,
 .line.v2 b {
   color: var(--v2);
 }
+/* "Speaker 2" until someone names them: one goes up as the other comes in. */
+[data-named] {
+  display: inline-grid;
+}
+[data-named] > span {
+  grid-area: 1 / 1;
+  opacity: var(--named, 1);
+  transform: translateY(calc((1 - var(--named, 1)) * 0.45em));
+}
+[data-named] > .was {
+  opacity: calc(1 - 2 * var(--named, 1));
+  transform: translateY(calc(var(--named, 1) * -0.45em));
+  white-space: nowrap;
+}
 .line p {
   margin: 0.05rem 0 0;
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
